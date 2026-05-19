@@ -6,13 +6,13 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: Inter, Arial, sans-serif;
   line-height: 1.6;
-  color: #333;
+  color: #1f2937;
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
-  background-color: #f5f5f5;
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
 }
 
 header {
@@ -28,26 +28,33 @@ header h1 {
   margin-bottom: 10px;
 }
 
-main {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 30px;
-  justify-content: center;
+.intro {
+  margin: -20px auto 30px;
+  max-width: 780px;
+  color: #475569;
+  text-align: center;
+  font-size: 1rem;
 }
 
-@media (min-width: 768px) {
+main {
+  display: grid;
+  grid-template-columns: minmax(300px, 2fr) minmax(280px, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
   main {
-    grid-template-columns: 2fr 1fr;
+    display: block;
   }
 }
 
 section {
   background-color: white;
-  padding: 20px;
-  border-radius: 5px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
   width: 100%;
-  max-width: 500px;
 }
 
 section h3 {
@@ -58,16 +65,22 @@ section h3 {
 }
 
 .activity-card {
-  margin-bottom: 15px;
-  padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  background-color: #f9f9f9;
+  margin-bottom: 18px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background-color: #f8fafc;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.activity-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
 }
 
 .activity-card h4 {
   margin-bottom: 10px;
-  color: #0066cc;
+  color: #1d4ed8;
 }
 
 .activity-card p {
@@ -87,21 +100,30 @@ section h3 {
 .form-group input,
 .form-group select {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
   font-size: 16px;
+  background-color: #f8fafc;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
 }
 
 button {
   background-color: #1a237e;
   color: white;
   border: none;
-  padding: 10px 15px;
+  padding: 14px 18px;
   font-size: 16px;
-  border-radius: 5px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  width: 100%;
 }
 
 button:hover {
@@ -110,8 +132,9 @@ button:hover {
 
 .message {
   margin-top: 20px;
-  padding: 10px;
-  border-radius: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-weight: 600;
 }
 
 .success {
